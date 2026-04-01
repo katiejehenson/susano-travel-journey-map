@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Journey Map</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; font-size: 13px; color: #2c2c2c; background: #f5f4f0; }
+  .wrapper { max-width: 1020px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  /* Header */
+  .doc-header { background: #2E4057; color: #fff; border-radius: 10px; padding: 28px 32px 24px; margin-bottom: 24px; }
+  .doc-header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .doc-header p { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+  .key { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 12px; color: rgba(255,255,255,0.85); align-items: center; }
+  .key span { display: flex; align-items: center; gap: 5px; }
+
+  /* Phase blocks */
+  .phase-block { background: #fff; border-radius: 10px; margin-bottom: 16px; overflow: hidden; border: 1px solid #e0ddd6; }
+  .phase-header { display: flex; align-items: center; gap: 10px; padding: 12px 18px; }
+  .phase-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .phase-title { font-size: 14px; font-weight: 700; }
+  .phase-count { font-size: 11px; color: #999; margin-left: auto; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: #f5f4f0; }
+  thead th { padding: 8px 11px; font-size: 10px; font-weight: 700; color: #777; text-align: left; text-transform: uppercase; letter-spacing: 0.05em; border-top: 1px solid #e8e6df; border-bottom: 1px solid #e8e6df; white-space: nowrap; }
+  tbody tr { border-bottom: 1px solid #f0ede6; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #faf9f6; }
+  td { padding: 9px 11px; vertical-align: top; font-size: 12px; line-height: 1.5; }
+
+  .col-item { font-weight: 500; min-width: 180px; }
+  .col-item.possible { font-style: italic; color: #1565c0; font-weight: 400; }
+  .col-time { color: #555; white-space: nowrap; min-width: 120px; }
+  .col-resp { color: #444; min-width: 90px; }
+  .col-plat { color: #444; min-width: 80px; }
+  .col-auto { text-align: center; min-width: 60px; }
+  .col-notes { color: #555; font-size: 11px; min-width: 140px; }
+  .col-q { color: #c0392b; font-size: 11px; font-style: italic; min-width: 160px; }
+
+  .chk-yes { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; background:#d4edda; border-radius:4px; color:#1a6830; font-size:11px; font-weight:700; }
+  .chk-no  { display:inline-block; width:18px; height:18px; border:1px solid #ccc; border-radius:4px; background:#fafafa; }
+
+  /* Summary sections */
+  .summary-block { background: #fff; border-radius: 10px; margin-bottom: 16px; overflow: hidden; border: 1px solid #e0ddd6; }
+  .summary-header { padding: 12px 18px; background: #f0ede6; border-bottom: 1px solid #e0ddd6; }
+  .summary-header h2 { font-size: 14px; font-weight: 700; color: #2c2c2c; }
+  .summary-block table thead tr { background: #f7f5f2; }
+
+  /* Legend block */
+  .legend-block { background: #fff; border-radius: 10px; margin-bottom: 20px; border: 1px solid #e0ddd6; overflow: hidden; }
+  .legend-block .summary-header { background: #eef2f7; }
+  .legend-grid { display: flex; flex-wrap: wrap; gap: 0; }
+  .legend-item { display: flex; align-items: center; gap: 10px; padding: 10px 18px; font-size: 12px; border-bottom: 1px solid #f0ede6; width: 50%; }
+  .legend-item:nth-last-child(-n+2) { border-bottom: none; }
+  .legend-sym { font-size: 15px; width: 24px; text-align: center; flex-shrink: 0; }
+  .legend-label { color: #444; }
+
+  .footer { text-align: center; font-size: 11px; color: #aaa; margin-top: 32px; }
+
+  @media (max-width: 680px) {
+    .legend-item { width: 100%; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="doc-header">
+    <h1>🗺️ Customer Journey Map</h1>
+    <p>Travel advisor workflow — phases, tasks, ownership, timelines &amp; automation status.</p>
+    <div class="key">
+      <span><span class="chk-yes">✓</span> Automated in Travel Joy</span>
+      <span><span style="color:#f4a09a;">💬 Red italic</span> = open question</span>
+      <span><em style="color:#90caf9;">Blue italic</em> = possible automation</span>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend-block">
+    <div class="summary-header"><h2>Legend</h2></div>
+    <div class="legend-grid">
+      <div class="legend-item"><span class="legend-sym">✅</span><span class="legend-label">Automated in Travel Joy</span></div>
+      <div class="legend-item"><span class="legend-sym">💬</span><span class="legend-label">Open question — needs answer</span></div>
+      <div class="legend-item"><span class="legend-sym" style="font-style:italic;color:#1565c0;">Ab</span><span class="legend-label"><em>Italic item</em> = possible automation candidate</span></div>
+      <div class="legend-item"><span class="legend-sym">☐</span><span class="legend-label">Not yet automated</span></div>
+    </div>
+  </div>
+
+  <!-- 01 DISCOVERY -->
+  <div class="phase-block">
+    <div class="phase-header" style="background:#eaf0fb;">
+      <span class="phase-dot" style="background:#4E7AC7;"></span>
+      <span class="phase-title">01 · Discovery</span>
+      <span class="phase-count">7 tasks</span>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th>Timeframe</th><th>Responsible</th><th>Platform</th><th>Automate?</th><th>Notes</th><th>Questions</th></tr></thead>
+      <tbody>
+        <tr><td class="col-item">Receive new client inquiry</td><td class="col-time">—</td><td class="col-resp">Advisor</td><td class="col-plat">Outlook</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">Create template to live in Outlook or email client</td><td class="col-q">💬 Inquiry contact is NOT entered into TJ until discovery call complete. Do you use Calendly or another calendar tool to schedule calls?</td></tr>
+        <tr><td class="col-item">Send Discovery Call email &amp; scheduler</td><td class="col-time">Within 30 minutes</td><td class="col-resp">Advisor</td><td class="col-plat">Outlook</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Add contact to CRM</td><td class="col-time">Within 24h of confirmation</td><td class="col-resp">Advisor</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">💬 Assumption: verbal agreement of interest. Advisor sends agency agreement &amp; service fee invoice. <em>How are service fees charged?</em></td></tr>
+        <tr><td class="col-item">Send Discovery Call &amp; recap email</td><td class="col-time">Within 1–2 weeks</td><td class="col-resp">Advisor</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">Create standard template</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Send agency agreement &amp; service fee invoice</td><td class="col-time">Within 24h of confirmation</td><td class="col-resp">Advisor</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Create trip</td><td class="col-time">Within 24h of confirmation</td><td class="col-resp">Advisor</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Research / supplier outreach</td><td class="col-time">24–48h of discovery call</td><td class="col-resp">Advisor, VA</td><td class="col-plat">Outlook</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 02 PROPOSAL -->
+  <div class="phase-block">
+    <div class="phase-header" style="background:#f3f0fc;">
+      <span class="phase-dot" style="background:#7B5EA7;"></span>
+      <span class="phase-title">02 · Proposal</span>
+      <span class="phase-count">6 tasks</span>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th>Timeframe</th><th>Responsible</th><th>Platform</th><th>Automate?</th><th>Notes</th><th>Questions</th></tr></thead>
+      <tbody>
+        <tr><td class="col-item possible">Send reason to purchase Travel Insurance email</td><td class="col-time">3 days after task list import</td><td class="col-resp">Automation</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-yes">✓</span></td><td class="col-notes">Serves to introduce the quote to be included in proposal OR invoice through TJ</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Receive Supplier Quote</td><td class="col-time">1–2 weeks</td><td class="col-resp">Supplier</td><td class="col-plat">Outlook</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Create proposal</td><td class="col-time">3–5 days after quote received</td><td class="col-resp">Advisor, VA</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">💬 Will proposal have detailed pricing &amp; travel insurance quote at this time?</td></tr>
+        <tr><td class="col-item">Send proposal to client</td><td class="col-time">—</td><td class="col-resp">Advisor, VA</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">Create standard template</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Revise proposal</td><td class="col-time">Client variable timing</td><td class="col-resp">Supplier, Advisor</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Proposal approved</td><td class="col-time">—</td><td class="col-resp">Client</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">Create standard template</td><td class="col-q">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 03 BOOKING -->
+  <div class="phase-block">
+    <div class="phase-header" style="background:#e8f5f0;">
+      <span class="phase-dot" style="background:#2E8B72;"></span>
+      <span class="phase-title">03 · Booking</span>
+      <span class="phase-count">4 tasks</span>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th>Timeframe</th><th>Responsible</th><th>Platform</th><th>Automate?</th><th>Notes</th><th>Questions</th></tr></thead>
+      <tbody>
+        <tr><td class="col-item">Final Travel Insurance quote (if necessary)</td><td class="col-time">—</td><td class="col-resp">VA</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Confirm trip with suppliers</td><td class="col-time">1–3 days after proposal approved</td><td class="col-resp">Advisor, Supplier, VA</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Add trip-specific tasks (dining, spa, car rentals, individual tickets, etc.)</td><td class="col-time">1–5 days after bookings</td><td class="col-resp">Advisor, VA, Supplier</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item possible">Send Visa/ETA/ETIAS email</td><td class="col-time">—</td><td class="col-resp">VA</td><td class="col-plat">Travel Joy</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">Create standard email template to be updated for the destination</td><td class="col-q">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 04 DESTINATION -->
+  <div class="phase-block">
+    <div class="phase-header" style="background:#fdf3e8;">
+      <span class="phase-dot" style="background:#C07A2A;"></span>
+      <span class="phase-title">04 · Destination</span>
+      <span class="phase-count">2 tasks</span>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th>Timeframe</th><th>Responsible</th><th>Platform</th><th>Automate?</th><th>Notes</th><th>Questions</th></tr></thead>
+      <tbody>
+        <tr><td class="col-item possible">Destination email: Get excited for Destination OR Flights, Stays &amp; Arrival Tips</td><td class="col-time">7–5 months before trip</td><td class="col-resp">VA</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">💬 Do you want to establish this sort of communication?</td></tr>
+        <tr><td class="col-item possible">Destination email: Your Destination Packing List + What to Expect</td><td class="col-time">4–3 months before trip</td><td class="col-resp">VA</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 05 PRE-TRIP -->
+  <div class="phase-block">
+    <div class="phase-header" style="background:#e8f1fb;">
+      <span class="phase-dot" style="background:#1E7FA8;"></span>
+      <span class="phase-title">05 · Pre-Trip</span>
+      <span class="phase-count">6 tasks</span>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th>Timeframe</th><th>Responsible</th><th>Platform</th><th>Automate?</th><th>Notes</th><th>Questions</th></tr></thead>
+      <tbody>
+        <tr><td class="col-item">Confirm and/or change trip with suppliers</td><td class="col-time">105 days before trip</td><td class="col-resp">VA, Advisor, Supplier</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item possible">Send itinerary + form for any special requests</td><td class="col-time">90 days before trip</td><td class="col-resp">Automation</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-yes">✓</span></td><td class="col-notes">—</td><td class="col-q">💬 Do you offer making dining or spa reservations?</td></tr>
+        <tr><td class="col-item">Request final paperwork</td><td class="col-time">20 days before trip</td><td class="col-resp">Advisor, VA</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Send final itinerary to client</td><td class="col-time">14 days before trip</td><td class="col-resp">Advisor, VA</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">Create standard template</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item">Email Final Travel Prep</td><td class="col-time">7–5 days before trip</td><td class="col-resp">VA</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">Create standard template</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item possible">Time to check-in &amp; bon voyage</td><td class="col-time">24–48 hours before trip</td><td class="col-resp">Automation</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-yes">✓</span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 06 TRAVELING -->
+  <div class="phase-block">
+    <div class="phase-header" style="background:#f0f8f0;">
+      <span class="phase-dot" style="background:#3D8B3D;"></span>
+      <span class="phase-title">06 · Traveling</span>
+      <span class="phase-count">1 task</span>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th>Timeframe</th><th>Responsible</th><th>Platform</th><th>Automate?</th><th>Notes</th><th>Questions</th></tr></thead>
+      <tbody>
+        <tr><td class="col-item possible">OPTIONAL: Email to check-in on trip</td><td class="col-time">2 days after trip starts</td><td class="col-resp">Automation</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-yes">✓</span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 07 POST-TRIP -->
+  <div class="phase-block">
+    <div class="phase-header" style="background:#f5f0e8;">
+      <span class="phase-dot" style="background:#8B6B3D;"></span>
+      <span class="phase-title">07 · Post-Trip</span>
+      <span class="phase-count">4 tasks</span>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th>Timeframe</th><th>Responsible</th><th>Platform</th><th>Automate?</th><th>Notes</th><th>Questions</th></tr></thead>
+      <tbody>
+        <tr><td class="col-item">Welcome Home &amp; Feedback survey</td><td class="col-time">5–7 days after trip ENDS</td><td class="col-resp">Automation</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-yes">✓</span></td><td class="col-notes">Create survey or alert to Virtuoso survey being sent in five (5) days</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item possible">Future trip follow-up / ideas</td><td class="col-time">30–45 days after trip ENDS</td><td class="col-resp">VA, Advisor</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item possible">Future travel follow-up / ideas + referral discount</td><td class="col-time">80–90 days after trip ENDS</td><td class="col-resp">VA, Advisor</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+        <tr><td class="col-item possible">Reminder that I curate all over the world</td><td class="col-time">180 days after trip ENDS</td><td class="col-resp">—</td><td class="col-plat">—</td><td class="col-auto"><span class="chk-no"></span></td><td class="col-notes">—</td><td class="col-q">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- AUTOMATION SUMMARY -->
+  <div class="summary-block">
+    <div class="summary-header"><h2>✅ Automation Summary</h2></div>
+    <table>
+      <thead><tr><th>#</th><th>Automated Task</th><th>Phase</th><th>Trigger</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Send reason to purchase Travel Insurance email</td><td>Proposal</td><td>3 days after task list import</td></tr>
+        <tr><td>2</td><td>Send itinerary + form for any special requests</td><td>Pre-Trip</td><td>90 days before trip</td></tr>
+        <tr><td>3</td><td>Time to check-in &amp; bon voyage</td><td>Pre-Trip</td><td>24–48 hours before trip</td></tr>
+        <tr><td>4</td><td>OPTIONAL: Email to check-in on trip</td><td>Traveling</td><td>2 days after trip starts</td></tr>
+        <tr><td>5</td><td>Welcome Home &amp; Feedback survey</td><td>Post-Trip</td><td>5–7 days after trip ends</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- OPEN QUESTIONS -->
+  <div class="summary-block">
+    <div class="summary-header"><h2>💬 Open Questions</h2></div>
+    <table>
+      <thead><tr><th>#</th><th>Phase</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Discovery</td><td class="col-q">Do you use Calendly or another calendar tool to schedule calls?</td></tr>
+        <tr><td>2</td><td>Discovery</td><td class="col-q">How are service fees charged?</td></tr>
+        <tr><td>3</td><td>Proposal</td><td class="col-q">Will proposal have detailed pricing &amp; travel insurance quote at this time?</td></tr>
+        <tr><td>4</td><td>Destination</td><td class="col-q">Do you want to establish destination-specific communication touchpoints?</td></tr>
+        <tr><td>5</td><td>Pre-Trip</td><td class="col-q">Do you offer making dining or spa reservations?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">Last updated: April 2026</div>
+</div>
+</body>
+</html>
